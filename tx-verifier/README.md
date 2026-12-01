@@ -21,9 +21,15 @@ Offline mode: import a bundle from `tools/txcheck.py <txid> --bundle b.json` —
 | script | does |
 |---|---|
 | `txcheck.py <txid> [--bundle f.json]` | live 2-explorer check; bundle for offline proof |
+| `mempool_adapter.py [--txid TXID] [--address ADDRESS]` | host-side, GET-only Mempool snapshot with raw-response hashes; `--verify-snapshot FILE` verifies offline |
 | `chainverify.py h_*.bin` | verify the whole header chain (headers: block-dn.org/headers/0 … /900000) |
 | `crosscheck.py <header_hex> <txid>` | deep cross-check of one block + tx |
 | `reportsign.py keygen/sign/verify` | M-of-N multisig with PEM keys; checks the audit trail |
+
+See `tools/MEMPOOL_ADAPTER.md` for the host/consumer boundary, rate-limit handling,
+evidence format, and test commands. The adapter is read-only and does not change
+the VM deny-list or firewall. Snapshot hashes provide integrity, not signer
+authentication.
 
 **`signers.json` holds DEMO keys.** Replace it with your own:
 `tools/reportsign.py keygen --names a b c --threshold 2` → keep `keys/*.pem` offline, publish `signers.json`.
