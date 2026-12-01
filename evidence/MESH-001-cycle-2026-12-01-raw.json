@@ -1,0 +1,810 @@
+{
+  "title": "MESH-001 5x5 cycle — 2026-12-01",
+  "overall_status": "OPEN / PARTIAL / BLOCKED — no official victory; no authenticated end-to-end PASS",
+  "run_window_utc": {
+    "start": "2026-12-01T03:02:04Z",
+    "end": "2026-12-01T03:10:28Z"
+  },
+  "canonical_mesh_run_id": null,
+  "run_id_note": "No canonical MESH identifier was invented. GitHub Actions workflow run 46566296791 is the exact CI execution identifier.",
+  "prior_evidence": {
+    "file": "MESH001_5x5_READONLY_20261130.json",
+    "sha256": "3f699e588a6420db04b0363830aa7a2c8c2c85703d42b688b6b951b48233e83b",
+    "matrix": {
+      "PASS": 16,
+      "BLOCKED": 5,
+      "FAIL": 4
+    },
+    "latest_baseline": "R5"
+  },
+  "current_matrix_summary": {
+    "PASS": 18,
+    "BLOCKED": 5,
+    "FAIL": 2
+  },
+  "agent_accounting": {
+    "active_agents": 1,
+    "active_role": "MESH-001 Audit / Evidence Executor",
+    "note": "Each check has one accountable role. Specialist roles are labels, not separately running agents. No seven-agent runtime or independent external auditor was verified."
+  },
+  "repository_inventory": {
+    "owner": "ryanmorrison20261-netizen",
+    "target_repositories": {
+      "paradox-chain": 6,
+      "paradox-os-vm": 14,
+      "metaparadox-site": 5,
+      "hackerai2": 3,
+      "paradox-mini": 1,
+      "paradox-identity": 3
+    },
+    "target_branch_count": 32,
+    "branch_inventory_sha256": "7d00cbd886320e6012ae876b4bb64270a0c375657958da4c30c15881be5a627f",
+    "branch_records": [
+      {
+        "repository": "paradox-chain",
+        "branch": "audit/mesh-001-5x5-2026-11-24",
+        "protected": false,
+        "commit_sha": "83131174f1c33b80cc4c7a2304f01f054fdc8867"
+      },
+      {
+        "repository": "paradox-chain",
+        "branch": "feat/auvik-readonly-integration",
+        "protected": false,
+        "commit_sha": "b397c751e591aca2bd6b8e86b0c7f8e2b849c44d"
+      },
+      {
+        "repository": "paradox-chain",
+        "branch": "feat/c4-secure-mesh-connections",
+        "protected": false,
+        "commit_sha": "02864828f2de7d8bbdd941bc4a489b4b6ef30a5e"
+      },
+      {
+        "repository": "paradox-chain",
+        "branch": "feat/der-multiauth-cdp-adapter",
+        "protected": false,
+        "commit_sha": "36055371a45ac916018b384991c7190998bc2b9a"
+      },
+      {
+        "repository": "paradox-chain",
+        "branch": "feat/s7-durable-recovery",
+        "protected": false,
+        "commit_sha": "fe599fc8453286a0ba819de704069346aa1051a4"
+      },
+      {
+        "repository": "paradox-chain",
+        "branch": "main",
+        "protected": false,
+        "commit_sha": "ce46629d214bb880a31b536735701b83c2837078"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "ci/circleci-paradox-vm",
+        "protected": false,
+        "commit_sha": "19b7482b689ff5a313301a927ab35ddbf3732512"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "claude/am-handoff-on5e22",
+        "protected": false,
+        "commit_sha": "04954f96b51339490bc4d03fd33108146f6a957d"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "docs/bitcoin-and-the-paradox-effect",
+        "protected": false,
+        "commit_sha": "d76af02129dc457bfb744cc82e1bf65cc568ea53"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "feature/aurelion-wiki-atlas",
+        "protected": false,
+        "commit_sha": "549d35dc13a9a78b0ad6d02b92c431eb9484e93c"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "feature/meta-guardian-unified-audit",
+        "protected": false,
+        "commit_sha": "ec97af6ec092503c49ec477cbfe1b7a6f0306233"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "feature/meta-mesh-lightning-foundry",
+        "protected": false,
+        "commit_sha": "1b62bac308742a121b185167e7ebddca8ad70300"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "feature/paradox-agent-control-plane",
+        "protected": false,
+        "commit_sha": "8e652b086c0a0b9fbf73ecfadc50c50754e4783c"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "feature/telegram-lucky7-intelligence",
+        "protected": false,
+        "commit_sha": "da527bc3460d471daa1bc3f2a922821e67ba3d79"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "main",
+        "protected": false,
+        "commit_sha": "ec97af6ec092503c49ec477cbfe1b7a6f0306233"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "meta-guardian/unified-readiness-v1",
+        "protected": false,
+        "commit_sha": "58f471535f6e9f90857e6a53c9099dd692145d76"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "paradox-one-debug-v02",
+        "protected": false,
+        "commit_sha": "c1110abe3324a3feac4f67a2e538f2306868e491"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "poc/owner-math-956-20261112",
+        "protected": false,
+        "commit_sha": "142e1e9523e3d54729611b4a981ebba7c600c913"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "q49/security-asset-audit",
+        "protected": false,
+        "commit_sha": "fedb80f80d3290de64128bdb31dfb7cb2e163d82"
+      },
+      {
+        "repository": "paradox-os-vm",
+        "branch": "q49/security-asset-audit-clean",
+        "protected": false,
+        "commit_sha": "4d2b91106b91066c68802b6315fc2282c19a5a22"
+      },
+      {
+        "repository": "metaparadox-site",
+        "branch": "add-branding-assets",
+        "protected": false,
+        "commit_sha": "8944ebe174d07a577b26c062a16415a9b660a4b3"
+      },
+      {
+        "repository": "metaparadox-site",
+        "branch": "feat/meta-continuum-ecosystem",
+        "protected": false,
+        "commit_sha": "b703031b1b3f68e7f1213482370a4b493247e74b"
+      },
+      {
+        "repository": "metaparadox-site",
+        "branch": "feat/meta-continuum-foundation",
+        "protected": false,
+        "commit_sha": "97009279c0a55330bd052a6d909903308179fe2b"
+      },
+      {
+        "repository": "metaparadox-site",
+        "branch": "main",
+        "protected": false,
+        "commit_sha": "e73f002c4d37b547ab74de4c01a2ea7ee057881b"
+      },
+      {
+        "repository": "metaparadox-site",
+        "branch": "paradox-evolutionary-factory",
+        "protected": false,
+        "commit_sha": "9b452f7c9ca8118ea1e78e0ff236303df28cf545"
+      },
+      {
+        "repository": "hackerai2",
+        "branch": "fix/local-auth-loopback-binding",
+        "protected": false,
+        "commit_sha": "a6d63ccf2dc77cba2095ea95672be1ef3397e641"
+      },
+      {
+        "repository": "hackerai2",
+        "branch": "local/brain-bridge-offline",
+        "protected": false,
+        "commit_sha": "b7c500ff335740d37d9860966b8c2cc7b0b5d267"
+      },
+      {
+        "repository": "hackerai2",
+        "branch": "main",
+        "protected": false,
+        "commit_sha": "b2d2f612c8066ec6e0be2b1f11db47151725fe74"
+      },
+      {
+        "repository": "paradox-mini",
+        "branch": "main",
+        "protected": false,
+        "commit_sha": "8b434acaf0b0a0d6856ba66ec32cf20c1a47f1ce"
+      },
+      {
+        "repository": "paradox-identity",
+        "branch": "feat/cloudflare-mesh-gateway",
+        "protected": false,
+        "commit_sha": "1265dd7190289765aba318aa6631f10a136fe68b"
+      },
+      {
+        "repository": "paradox-identity",
+        "branch": "feat/local-wallet-identity",
+        "protected": false,
+        "commit_sha": "d11c0eca25a5c16a9d0091d167a968efd3cc37fd"
+      },
+      {
+        "repository": "paradox-identity",
+        "branch": "main",
+        "protected": false,
+        "commit_sha": "4b9e6fb432014897f088d0ecce7f1b338bdc5638"
+      }
+    ],
+    "all_branch_objects_protected_false": true,
+    "new_branch_observed": {
+      "repository": "paradox-identity",
+      "branch": "feat/cloudflare-mesh-gateway",
+      "head": "1265dd7190289765aba318aa6631f10a136fe68b",
+      "commit_utc": "2026-12-01T02:21:55Z",
+      "finding": "Cloudflare account-health and explicit AI Gateway code; no Bitcoin/Mempool gateway; no matching PR found."
+    }
+  },
+  "mempool_adapter": {
+    "repository": "ryanmorrison20261-netizen/paradox-chain",
+    "branch": "audit/mesh-001-5x5-2026-11-24",
+    "pr_number": 6,
+    "pr_url": "https://github.com/ryanmorrison20261-netizen/paradox-chain/pull/6",
+    "pr_state": "open",
+    "pr_draft": true,
+    "pr_merged": false,
+    "base_commit": "ce46629d214bb880a31b536735701b83c2837078",
+    "head_commit": "83131174f1c33b80cc4c7a2304f01f054fdc8867",
+    "commits": [
+      {
+        "sha": "732dfe4317074992ee396a79c2bea74023672951",
+        "utc": "2026-12-01T03:08:15Z",
+        "message": "fix: verify nested mempool evidence envelopes"
+      },
+      {
+        "sha": "83131174f1c33b80cc4c7a2304f01f054fdc8867",
+        "utc": "2026-12-01T03:08:17Z",
+        "message": "test: reject tampered nested address validation evidence"
+      }
+    ],
+    "files": {
+      "tx-verifier/tools/mempool_adapter.py": {
+        "git_blob_sha": "6f563847ed5a8c39f18f294f7e4061a00d317d69",
+        "content_sha256": "71f4a40b49076b51162628a55f072390712ed433b0f4e02a453436bf5e2829dd",
+        "utf8_bytes": 20111
+      },
+      "tx-verifier/tests/test_mempool_adapter.py": {
+        "git_blob_sha": "cae40ef96a73cfaabb2df260bc9c61e794fba1f9",
+        "content_sha256": "efa90a3ea9113a87b7812860c3e899d5853e20c51d618c06da203a7694146463",
+        "utf8_bytes": 12627
+      },
+      ".github/workflows/mempool-adapter-tests.yml": {
+        "git_blob_sha": "fc2a197458414b3a5d868dd53c2cfc7227b05bfc",
+        "content_sha256": "cfdc4fea726e424bce0c06165809c6d770a2cb92d109d577e92bb851c06713cf",
+        "utf8_bytes": 1669
+      }
+    },
+    "mainline_status": "Adapter file absent from main (404); changes remain on draft PR branch."
+  },
+  "live_bitcoin_observations": {
+    "source_urls": [
+      "https://mempool.space/api/mempool",
+      "https://mempool.space/api/v1/blocks",
+      "https://blockstream.info/api/blocks"
+    ],
+    "observation_window_utc": "2026-12-01T03:02:22Z–2026-12-01T03:10:28Z; exact web fetch timestamp not exposed",
+    "mempool_stats": {
+      "count": 83111,
+      "vsize": 32714820,
+      "total_fee": 6287661,
+      "normalized_sha256": "f0d67766480c3de49b0d3733f4c4d51697f2026ad53f98b5b001dddb3b8fcf4d"
+    },
+    "shared_block": {
+      "id": "000000000000000000006bfdd0ff494e840c62b76e8205f2a14ff9af62c52b93",
+      "height": 978270,
+      "version": 537116672,
+      "timestamp": 1796090629,
+      "bits": 386003107,
+      "nonce": 1448029422,
+      "merkle_root": "192548ec101b1c2d91e490cc23619c61e972d77784e1456361cce49baab37fe2",
+      "previousblockhash": "00000000000000000000764b0c37e9a1446dac732740219ffc813c662b81ebc5",
+      "mediantime": 1796087305
+    },
+    "blockstream_next_block": {
+      "id": "00000000000000000000102bb8f0ac710f06b0ceaf287ee8404a926118e6e988",
+      "height": 978271,
+      "previousblockhash": "000000000000000000006bfdd0ff494e840c62b76e8205f2a14ff9af62c52b93"
+    },
+    "raw_header_hex": "00c00320c5eb812b663c81fc9f21402773ac6d44a1e9370c4b7600000000000000000000e27fb3aa9be4cc616345e18477d772e9619c6123cc90e4912d1c1b10ec482519052b0e6ba3f00117ee2c4f56",
+    "raw_header_sha256": "56b76e6314e1629e5d2f511731026e78fe8b2c886cbf697cbbeae507195974f2",
+    "recomputed_sha256d": "000000000000000000006bfdd0ff494e840c62b76e8205f2a14ff9af62c52b93",
+    "proof_of_work_valid": true,
+    "normalized_dual_source_sha256": "1618a7fc5abe7b8400a342a05d08b7a58c4ebd8281bd070f6a3ad030bf08f808"
+  },
+  "github_actions": {
+    "workflow_run_id": 46566296791,
+    "workflow_name": "Mempool adapter tests",
+    "run_number": 7,
+    "head_sha": "83131174f1c33b80cc4c7a2304f01f054fdc8867",
+    "jobs": [
+      {
+        "name": "unit",
+        "job_id": 142365982455,
+        "conclusion": "success",
+        "tests": 23,
+        "duration": "0.004s",
+        "log_sha256": "c8c0c7a158cf6fd4b08a3b636f939acd28bc439649d3ca74fda2dec9ac79e7dd",
+        "log_utf8_bytes": 17828
+      },
+      {
+        "name": "live-read-only",
+        "job_id": 142365982884,
+        "conclusion": "success",
+        "snapshot_created_utc": "2026-12-01T03:08:30.330Z",
+        "records": 6,
+        "manifest_sha256": "c56fc88bc95287add8e8be9bb7b653bd67b72196ffa0e6b715dbf089eb81d1e4",
+        "offline_verify": {
+          "verified": true,
+          "errors": []
+        },
+        "artifact_id": 15448905323,
+        "artifact_size_bytes": 28348,
+        "artifact_sha256": "fc32935fe24aee3aedb0c95dab3e28f4c03efaa604ee7125820e1b974b9797dc",
+        "log_sha256": "ff7e6d542ba8902b3b081c8ad376c2ab4ce2e61f162895e8b30bdd2a9895cd2a",
+        "log_utf8_bytes": 17561
+      }
+    ],
+    "artifact_expiry_utc": "2026-12-08T03:08:30Z"
+  },
+  "ruleset_access": [
+    {
+      "repository": "paradox-chain",
+      "result": []
+    },
+    {
+      "repository": "paradox-os-vm",
+      "result": "403"
+    },
+    {
+      "repository": "metaparadox-site",
+      "result": "403"
+    },
+    {
+      "repository": "hackerai2",
+      "result": "403"
+    },
+    {
+      "repository": "paradox-mini",
+      "result": []
+    },
+    {
+      "repository": "paradox-identity",
+      "result": "403"
+    }
+  ],
+  "ruleset_access_sha256": "04af6e57a0daf61bed2ef938b534ec0bf37692c9f4af452f3ba80a37f82fdc9c",
+  "mh_reconciliation": [
+    {
+      "record": "MH-001",
+      "status": "PARTIAL",
+      "delta": "24 repositories; six target repositories branch-audited; full source audit incomplete."
+    },
+    {
+      "record": "MH-002",
+      "status": "COMPLETE INVENTORY / SECURITY FAIL-BLOCKED",
+      "delta": "32 branches inventoried; every branch reports protected=false; rulesets empty for two and inaccessible for four."
+    },
+    {
+      "record": "MH-003",
+      "status": "PARTIAL",
+      "delta": "Adapter, tests and workflow on draft PR branch; not merged to main; producer/consumer integration incomplete."
+    },
+    {
+      "record": "MH-004",
+      "status": "BLOCKED",
+      "delta": "No canonical live MeshHub repository/register established."
+    },
+    {
+      "record": "MH-005",
+      "status": "SPECIFIED / NOT IMPLEMENTED",
+      "delta": "No live ten-field interfaces verified or deployed."
+    },
+    {
+      "record": "MH-006",
+      "status": "PARTIAL — READ-ONLY ADAPTER TESTED; GUEST INTEGRATION BLOCKED",
+      "delta": "23 fixture tests and six-record live GET snapshot passed; no full indexer, Core RPC, signed gateway or VM delivery."
+    },
+    {
+      "record": "MH-007",
+      "status": "PARTIAL / PRIOR CI FAILURES OPEN",
+      "delta": "Mempool workflow passed; historical Q49/VM/Guardian failures remain unresolved."
+    },
+    {
+      "record": "MH-008",
+      "status": "NOT STARTED",
+      "delta": "No authenticated source-to-destination E2E, live peer, real signer quorum or independent destination receipt."
+    }
+  ],
+  "raw_evidence_limitations": [
+    "Direct web retrieval exposed rendered JSON rather than raw HTTP body bytes.",
+    "CI artifact preserves raw response bodies and provides a GitHub ZIP digest, but the binary artifact was not downloaded to independently recompute the digest.",
+    "Snapshot integrity is verified; provider authenticity, signer authenticity and destination receipt are not established."
+  ],
+  "safety": {
+    "repository_writes": [
+      "tx-verifier/tools/mempool_adapter.py",
+      "tx-verifier/tests/test_mempool_adapter.py",
+      "evidence/MESH-001-cycle-2026-12-01-raw.json"
+    ],
+    "deployments": false,
+    "transactions": false,
+    "broadcasts": false,
+    "wallet_changes": false,
+    "spending": false,
+    "firewall_changes": false,
+    "secret_access": false
+  },
+  "next_dependency": {
+    "priority": 1,
+    "name": "Authenticated host-to-guest snapshot delivery",
+    "requirements": [
+      "Keep VM default-deny egress unchanged.",
+      "Collect raw Mempool observations with the existing adapter.",
+      "Add independent second-source snapshots and shared height/hash comparison.",
+      "Define Guardian-approved signing-key custody and signature format; do not use demo keys.",
+      "Deliver signed immutable snapshots through an explicitly approved host gateway.",
+      "Have the guest verify signature, source, timestamp, freshness, replay protection and raw hashes.",
+      "Record and independently verify the destination receipt."
+    ],
+    "not_done": "No signed gateway, key provisioning, guest transport or destination receipt exists."
+  },
+  "checks": [
+    {
+      "test_id": "C1.1",
+      "dimension": "Source/repository integrity",
+      "accountable_agent_role": "Repository Inventory Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub branches API; six established target repositories",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Inventory all target branches and preserve commit identities.",
+      "actual_result": "32 branches: paradox-chain 6; paradox-os-vm 14; metaparadox-site 5; hackerai2 3; paradox-mini 1; paradox-identity 3. New paradox-identity branch feat/cloudflare-mesh-gateway at 1265dd7190289765aba318aa6631f10a136fe68b.",
+      "evidence_hash": "7d00cbd886320e6012ae876b4bb64270a0c375657958da4c30c15881be5a627f",
+      "evidence_hash_kind": "SHA-256 of canonical normalized branch inventory",
+      "independent_verification_result": "Each of six branch lists re-read; counts sum to 32; all branch objects say protected=false.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C1.2",
+      "dimension": "Source/repository integrity",
+      "accountable_agent_role": "Mempool Adapter Source Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Existing paradox-chain PR #6 and audit branch",
+      "execution_utc": "2026-12-01T03:08:17Z",
+      "expected_result": "Locate the existing adapter and continue its lineage.",
+      "actual_result": "PR #6 contains mempool_adapter.py, tests and workflow. Two commits extended the same branch: 732dfe4317074992ee396a79c2bea74023672951 and 83131174f1c33b80cc4c7a2304f01f054fdc8867.",
+      "evidence_hash": "83131174f1c33b80cc4c7a2304f01f054fdc8867",
+      "evidence_hash_kind": "Git commit SHA-1",
+      "independent_verification_result": "PR metadata confirms same branch; workflow 46566296791 ran on this head.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C1.3",
+      "dimension": "Source/repository integrity",
+      "accountable_agent_role": "Mainline Integration Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub contents API; paradox-chain main commit ce46629d214bb880a31b536735701b83c2837078",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Confirm adapter is present on main or identify merge blocker.",
+      "actual_result": "Adapter file lookup on main returned 404; PR #6 remains open, draft and unmerged.",
+      "evidence_hash": "ce46629d214bb880a31b536735701b83c2837078",
+      "evidence_hash_kind": "Git commit SHA-1 of main baseline",
+      "independent_verification_result": "Main file lookup and PR metadata agree; no merge performed.",
+      "status": "BLOCKED"
+    },
+    {
+      "test_id": "C1.4",
+      "dimension": "Source/repository integrity",
+      "accountable_agent_role": "Source Hash Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Exact adapter, test and workflow files fetched from PR branch head 83131174f1c33b80cc4c7a2304f01f054fdc8867",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Preserve exact source identity with reproducible hashes.",
+      "actual_result": "All three files fetched and SHA-256 hashed; Git blob SHAs also recorded.",
+      "evidence_hash": "71f4a40b49076b51162628a55f072390712ed433b0f4e02a453436bf5e2829dd; efa90a3ea9113a87b7812860c3e899d5853e20c51d618c06da203a7694146463; cfdc4fea726e424bce0c06165809c6d770a2cb92d109d577e92bb851c06713cf",
+      "evidence_hash_kind": "SHA-256 of exact UTF-8 file contents",
+      "independent_verification_result": "Git blob identities and fetched content were cross-checked.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C1.5",
+      "dimension": "Source/repository integrity",
+      "accountable_agent_role": "Branch Protection Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "32 branch objects across six target repositories",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Branches should have enforced protection.",
+      "actual_result": "All 32 branch objects report protected=false.",
+      "evidence_hash": "7d00cbd886320e6012ae876b4bb64270a0c375657958da4c30c15881be5a627f",
+      "evidence_hash_kind": "SHA-256 of normalized branch inventory",
+      "independent_verification_result": "Fresh branch API results independently summed and checked.",
+      "status": "FAIL"
+    },
+    {
+      "test_id": "C2.1",
+      "dimension": "Live data and integrations",
+      "accountable_agent_role": "Mempool API Observer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Live GET https://mempool.space/api/mempool",
+      "execution_utc": "2026-12-01T03:02:22Z",
+      "expected_result": "Return current mempool statistics.",
+      "actual_result": "count=83111; vsize=32714820; total_fee=6287661.",
+      "evidence_hash": "f0d67766480c3de49b0d3733f4c4d51697f2026ad53f98b5b001dddb3b8fcf4d",
+      "evidence_hash_kind": "SHA-256 of canonical normalized stats subset",
+      "independent_verification_result": "Fields present and numeric; provider observation, not an independent node mempool count.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C2.2",
+      "dimension": "Live data and integrations",
+      "accountable_agent_role": "Mempool Block Observer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Live GET https://mempool.space/api/v1/blocks",
+      "execution_utc": "2026-12-01T03:02:22Z",
+      "expected_result": "Return recent block records with valid metadata.",
+      "actual_result": "Top returned block height 978270, hash 000000000000000000006bfdd0ff494e840c62b76e8205f2a14ff9af62c52b93.",
+      "evidence_hash": "5e65eb49cafc2a95d85748c3e48fc96ff5fb4f498ac94a4030f01cca59c42b5b",
+      "evidence_hash_kind": "SHA-256 of normalized shared block record",
+      "independent_verification_result": "Same block ID and fields present in independent Blockstream listing.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C2.3",
+      "dimension": "Live data and integrations",
+      "accountable_agent_role": "Independent Explorer Observer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Live GET https://blockstream.info/api/blocks compared with Mempool /v1/blocks",
+      "execution_utc": "2026-12-01T03:02:22Z",
+      "expected_result": "Independent providers should agree at shared height and preserve linkage.",
+      "actual_result": "Both agree on block 978270; Blockstream 978271 previousblockhash points to 978270. Top snapshots differ by one block, not treated as a disagreement.",
+      "evidence_hash": "1618a7fc5abe7b8400a342a05d08b7a58c4ebd8281bd070f6a3ad030bf08f808",
+      "evidence_hash_kind": "SHA-256 of normalized dual-source block/linkage record",
+      "independent_verification_result": "Python equality and previous-hash linkage checks passed.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C2.4",
+      "dimension": "Live data and integrations",
+      "accountable_agent_role": "Bitcoin Header Cryptography Executor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "80-byte raw header in Mempool block 978270 JSON; Python hashlib",
+      "execution_utc": "2026-12-01T03:02:22Z",
+      "expected_result": "Reconstruct header and require SHA256d equals block ID and is <= target from nBits.",
+      "actual_result": "80-byte header; version/time/bits/nonce match API fields; SHA256d equals reported block ID; proof-of-work target comparison passes.",
+      "evidence_hash": "56b76e6314e1629e5d2f511731026e78fe8b2c886cbf697cbbeae507195974f2",
+      "evidence_hash_kind": "SHA-256 of exact reconstructed header",
+      "independent_verification_result": "Python hashlib independently recomputed SHA256d and target; full MTP/retarget context not revalidated.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C2.5",
+      "dimension": "Live data and integrations",
+      "accountable_agent_role": "Mempool Live Snapshot Executor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub Actions run 46566296791, live-read-only job 142365982884",
+      "execution_utc": "2026-12-01T03:08:30.330Z",
+      "expected_result": "Capture six live GET endpoints and verify offline.",
+      "actual_result": "Six records captured; manifest c56fc88bc95287add8e8be9bb7b653bd67b72196ffa0e6b715dbf089eb81d1e4; offline verification true, errors empty.",
+      "evidence_hash": "c56fc88bc95287add8e8be9bb7b653bd67b72196ffa0e6b715dbf089eb81d1e4",
+      "evidence_hash_kind": "Snapshot manifest SHA-256",
+      "independent_verification_result": "Job metadata, raw log and artifact metadata re-read; binary artifact not independently downloaded by this session.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C3.1",
+      "dimension": "Architecture and both-end compatibility",
+      "accountable_agent_role": "Producer Contract Reviewer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "tx-verifier/tools/mempool_adapter.py on PR #6",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Producer should be GET-only, HTTPS-only and bounded by timeout/retry/rate-limit/size controls.",
+      "actual_result": "HTTPS base URL validation; GET-only; 10-second timeout; 0–5 retries; 429/5xx Retry-After; bounded delay; 4 MiB response cap.",
+      "evidence_hash": "71f4a40b49076b51162628a55f072390712ed433b0f4e02a453436bf5e2829dd",
+      "evidence_hash_kind": "SHA-256 of adapter source",
+      "independent_verification_result": "Code inspection plus fixture tests for 429, 503, timeout, unsafe path and response-size cap.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C3.2",
+      "dimension": "Architecture and both-end compatibility",
+      "accountable_agent_role": "Evidence Envelope Reviewer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Mempool adapter response and snapshot schema",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Preserve raw bytes, body hash, source, endpoint, method, status, UTC time and manifest hash.",
+      "actual_result": "Response envelopes contain base64 raw body, SHA-256, source, endpoint, GET, HTTP status, content type and UTC timestamp; snapshot contains canonical manifest hash.",
+      "evidence_hash": "71f4a40b49076b51162628a55f072390712ed433b0f4e02a453436bf5e2829dd",
+      "evidence_hash_kind": "SHA-256 of adapter source",
+      "independent_verification_result": "CI live snapshot captured six records and verified its manifest; provider authenticity remains absent.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C3.3",
+      "dimension": "Architecture and both-end compatibility",
+      "accountable_agent_role": "Consumer Integrity Reviewer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "verify_snapshot() plus nested address-validation adversarial fixture",
+      "execution_utc": "2026-12-01T03:08:35.066Z",
+      "expected_result": "Consumer must verify every raw evidence envelope including nested validation response.",
+      "actual_result": "Verifier now recursively checks nested envelopes; new tamper test mutates nested validation raw bytes while recomputing outer manifest; 23 unit tests pass.",
+      "evidence_hash": "efa90a3ea9113a87b7812860c3e899d5853e20c51d618c06da203a7694146463",
+      "evidence_hash_kind": "SHA-256 of exact test file",
+      "independent_verification_result": "CI log shows nested-address-validation tamper test passed; 23 tests completed OK.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C3.4",
+      "dimension": "Architecture and both-end compatibility",
+      "accountable_agent_role": "VM Boundary Reviewer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "paradox-os-vm chain-hosts.deny and nftables policy",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Keep guest default-deny policy; use approved host gateway for source access.",
+      "actual_result": "Guest still blocks mempool.space and blockstream.info; no approved host gateway or authenticated guest receipt exists. Firewall unchanged.",
+      "evidence_hash": "941ae8cb4abd429375baa79b55e57a3cc3c1d941e0cd83413767e596d1affd5a; 455a7c99f3504825104e39dd3ef0c3a420e42e47b701b5f72c183c9797961398",
+      "evidence_hash_kind": "SHA-256 of VM policy source files",
+      "independent_verification_result": "Deny-list/firewall inspected; no approved gateway path found.",
+      "status": "BLOCKED"
+    },
+    {
+      "test_id": "C3.5",
+      "dimension": "Architecture and both-end compatibility",
+      "accountable_agent_role": "Snapshot Authentication Reviewer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Snapshot format and offline verifier",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Authenticate source and destination, not merely detect byte changes.",
+      "actual_result": "Snapshot explicitly states it is not cryptographically signed or source-authenticated; no signing key, authenticated delivery or destination receipt configured.",
+      "evidence_hash": "c56fc88bc95287add8e8be9bb7b653bd67b72196ffa0e6b715dbf089eb81d1e4",
+      "evidence_hash_kind": "Snapshot manifest SHA-256",
+      "independent_verification_result": "Workflow confirms unsigned limitation; no signature or guest receipt exists.",
+      "status": "BLOCKED"
+    },
+    {
+      "test_id": "C4.1",
+      "dimension": "Agent coordination and security",
+      "accountable_agent_role": "Agent Runtime Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Current audit execution and GitHub/Actions evidence",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Distinguish active agents from planned roles.",
+      "actual_result": "One active audit/evidence executor; specialist roles are accountability labels; no seven-agent runtime or external auditor verified.",
+      "evidence_hash": "1c307d3b177a366172c2d33b0f9e06d5ab0b2c176135886e6939d75b7f02cea1",
+      "evidence_hash_kind": "SHA-256 of normalized agent-accounting descriptor",
+      "independent_verification_result": "No agent registry, peer handoff or independent auditor evidence found.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C4.2",
+      "dimension": "Agent coordination and security",
+      "accountable_agent_role": "Workflow Least-Privilege Reviewer",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "Mempool adapter workflow and Actions run 46566296791",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "CI should use least privilege and only read-only network calls plus artifact upload.",
+      "actual_result": "Workflow permission contents:read; adapter uses GET; artifact upload is the only external write side effect.",
+      "evidence_hash": "cfdc4fea726e424bce0c06165809c6d770a2cb92d109d577e92bb851c06713cf",
+      "evidence_hash_kind": "SHA-256 of workflow file",
+      "independent_verification_result": "Workflow and job logs inspected; no deploy, secret provisioning, wallet or transaction steps.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C4.3",
+      "dimension": "Agent coordination and security",
+      "accountable_agent_role": "Branch Protection Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "32 target branch objects",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Branch protection should be enabled.",
+      "actual_result": "All 32 branch objects report protected=false.",
+      "evidence_hash": "7d00cbd886320e6012ae876b4bb64270a0c375657958da4c30c15881be5a627f",
+      "evidence_hash_kind": "SHA-256 of branch inventory",
+      "independent_verification_result": "Fresh branch API results summed and checked.",
+      "status": "FAIL"
+    },
+    {
+      "test_id": "C4.4",
+      "dimension": "Agent coordination and security",
+      "accountable_agent_role": "Ruleset Access Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub rulesets API across six repositories",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Verify ruleset coverage.",
+      "actual_result": "Empty arrays for paradox-chain and paradox-mini; 403 for paradox-os-vm, metaparadox-site, hackerai2 and paradox-identity.",
+      "evidence_hash": "04af6e57a0daf61bed2ef938b534ec0bf37692c9f4af452f3ba80a37f82fdc9c",
+      "evidence_hash_kind": "SHA-256 of normalized ruleset access results",
+      "independent_verification_result": "All six attempted; inaccessible results remain unknown, not assumed empty.",
+      "status": "BLOCKED"
+    },
+    {
+      "test_id": "C4.5",
+      "dimension": "Agent coordination and security",
+      "accountable_agent_role": "Change Approval Gatekeeper",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub commit/action log",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Avoid deployment, wallet, transaction, spend, secret or firewall changes without approval.",
+      "actual_result": "Two source/test commits on existing draft PR branch; fixture tests and GET-only live capture; no deployment, wallet, transaction, broadcast, spend, secret access or firewall change.",
+      "evidence_hash": "c72c2303a85283904228af01c9df38fb50518bb8bc790a1ad2260d1bee618cca",
+      "evidence_hash_kind": "SHA-256 of normalized safety/action descriptor",
+      "independent_verification_result": "Commit history and workflow steps confirm limited scope; PR remains draft/open/unmerged.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C5.1",
+      "dimension": "Tests, evidence and independent verification",
+      "accountable_agent_role": "Python Compile Test Executor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub Actions run 46566296791, unit job 142365982455, Python 3.12.16",
+      "execution_utc": "2026-12-01T03:08:26.284Z",
+      "expected_result": "Compile adapter and tools.",
+      "actual_result": "Compile adapter step completed successfully.",
+      "evidence_hash": "c8c0c7a158cf6fd4b08a3b636f939acd28bc439649d3ca74fda2dec9ac79e7dd",
+      "evidence_hash_kind": "SHA-256 of raw unit job log",
+      "independent_verification_result": "GitHub step metadata and raw log confirm success.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C5.2",
+      "dimension": "Tests, evidence and independent verification",
+      "accountable_agent_role": "Fixture and Adversarial Test Executor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub Actions unit job 142365982455",
+      "execution_utc": "2026-12-01T03:08:35.066Z",
+      "expected_result": "All fixture/adversarial tests pass including nested evidence tamper rejection.",
+      "actual_result": "23 tests ran in 0.004s; OK. New nested validation tamper test passed; tests also cover 429/503, timeout, invalid input, size cap, tampered body and GET-only.",
+      "evidence_hash": "c8c0c7a158cf6fd4b08a3b636f939acd28bc439649d3ca74fda2dec9ac79e7dd",
+      "evidence_hash_kind": "SHA-256 of raw unit job log",
+      "independent_verification_result": "Raw log re-fetched; named nested test and 23-test summary confirmed.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C5.3",
+      "dimension": "Tests, evidence and independent verification",
+      "accountable_agent_role": "Live Integration Test Executor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub Actions live-read-only job 142365982884",
+      "execution_utc": "2026-12-01T03:08:25.938Z–2026-12-01T03:08:31.611Z",
+      "expected_result": "Perform live GET capture and preserve snapshot artifact.",
+      "actual_result": "Six-record capture completed; snapshot created 03:08:30.330Z; artifact 15448905323 uploaded at 03:08:31Z; size 28,348 bytes.",
+      "evidence_hash": "ff7e6d542ba8902b3b081c8ad376c2ab4ce2e61f162895e8b30bdd2a9895cd2a",
+      "evidence_hash_kind": "SHA-256 of raw live job log",
+      "independent_verification_result": "GitHub run/job metadata and raw log confirm capture and upload; artifact metadata supplies ZIP digest.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C5.4",
+      "dimension": "Tests, evidence and independent verification",
+      "accountable_agent_role": "Offline Snapshot Verifier",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub Actions live-read-only job; generated snapshot",
+      "execution_utc": "2026-12-01T03:08:30.408Z",
+      "expected_result": "Offline verifier should validate raw hashes and canonical manifest.",
+      "actual_result": "verified=true; errors=[]; manifest c56fc88bc95287add8e8be9bb7b653bd67b72196ffa0e6b715dbf089eb81d1e4.",
+      "evidence_hash": "c56fc88bc95287add8e8be9bb7b653bd67b72196ffa0e6b715dbf089eb81d1e4",
+      "evidence_hash_kind": "Snapshot manifest SHA-256",
+      "independent_verification_result": "Offline verifier step succeeded; binary artifact not independently downloaded by this session.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "C5.5",
+      "dimension": "Tests, evidence and independent verification",
+      "accountable_agent_role": "End-to-End Verification Auditor",
+      "agent_state": "One active audit/evidence executor; role is an accountability assignment, not a separate autonomous agent.",
+      "input_environment": "GitHub artifact 15448905323 and VM-to-consumer path",
+      "execution_utc": "2026-12-01T03:10:28Z",
+      "expected_result": "Independently download/re-hash raw artifact and verify authenticated source-to-destination delivery.",
+      "actual_result": "Artifact metadata digest is fc32935fe24aee3aedb0c95dab3e28f4c03efaa604ee7125820e1b974b9797dc; binary artifact not independently downloaded/re-hashed here; no guest receipt or authenticated E2E.",
+      "evidence_hash": "fc32935fe24aee3aedb0c95dab3e28f4c03efaa604ee7125820e1b974b9797dc",
+      "evidence_hash_kind": "GitHub artifact ZIP SHA-256; not independently recomputed",
+      "independent_verification_result": "Run metadata/log/artifact metadata re-read; independent raw artifact and destination verification unavailable.",
+      "status": "BLOCKED"
+    }
+  ]
+}
