@@ -32,3 +32,26 @@ jobs:
         run: python -m compileall -q tools
       - name: Run fixture tests
         run: python -m unittest discover -s tests -v
+
+  live-read-only:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tx-verifier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture live GET-only Mempool snapshot
+        run: python -m tools.mempool_adapter --output /tmp/mempool-snapshot.json
+      - name: Verify captured snapshot offline
+        run: python -m tools.mempool_adapter --verify-snapshot /tmp/mempool-snapshot.json
+      - name: Preserve raw response evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mempool-readonly-snapshot
+          path: /tmp/mempool-snapshot.json
+          if-no-files-found: warn
+          retention-days: 7
