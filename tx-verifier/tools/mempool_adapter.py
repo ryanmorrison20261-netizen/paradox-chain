@@ -349,8 +349,26 @@ class MempoolSpaceClient:
         return snapshot
 
 
+def _iter_evidence_envelopes(value: Any, label: str):
+    """Yield top-level and nested raw-response envelopes for complete verification."""
+    if isinstance(value, dict):
+        if "raw_body_base64" in value or "raw_body_sha256" in value:
+            yield label, value
+        for key, child in value.items():
+            if isinstance(child, (dict, list)):
+                yield from _iter_evidence_envelopes(child, f"{label}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            if isinstance(child, (dict, list)):
+                yield from _iter_evidence_envelopes(child, f"{label}[{index}]")
+
+
 def verify_snapshot(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
-    """Verify byte hashes and canonical manifest; does not authenticate a signer."""
+    """Verify every raw-response envelope and canonical manifest.
+
+    This checks integrity and consistency only; it does not authenticate a
+    provider, signer, or delivery destination.
+    """
     errors: list[str] = []
     if not isinstance(snapshot, dict) or snapshot.get("format") != "paradox-mempool-snapshot-v1":
         return False, ["unsupported snapshot format"]
@@ -358,26 +376,34 @@ def verify_snapshot(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
     if not isinstance(records, list):
         return False, ["records must be an array"]
     for index, record in enumerate(records):
-        try:
-            raw = base64.b64decode(record["raw_body_base64"], validate=True)
-            if sha256_hex(raw) != record["raw_body_sha256"]:
-                errors.append(f"record {index}: raw body SHA-256 mismatch")
-            if record.get("method") != "GET":
-                errors.append(f"record {index}: non-GET method is forbidden")
-            body_kind = record.get("body_kind")
-            if body_kind == "json":
-                decoded = json.loads(raw.decode("utf-8"))
-                if canonical_json(decoded) != canonical_json(record.get("data")):
-                    errors.append(f"record {index}: parsed JSON does not match raw body")
-            elif body_kind == "text":
-                decoded_text = raw.decode("utf-8").strip()
-                expected_data = int(decoded_text) if record.get("endpoint") == "/blocks/tip/height" and decoded_text.isdecimal() else decoded_text
-                if expected_data != record.get("data"):
-                    errors.append(f"record {index}: parsed text does not match raw body")
-            else:
-                errors.append(f"record {index}: unknown body kind")
-        except (KeyError, TypeError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-            errors.append(f"record {index}: malformed evidence envelope ({exc})")
+        if not isinstance(record, dict) or "raw_body_base64" not in record:
+            errors.append(f"record {index}: missing top-level raw evidence envelope")
+            continue
+        for label, envelope in _iter_evidence_envelopes(record, f"record {index}"):
+            try:
+                raw = base64.b64decode(envelope["raw_body_base64"], validate=True)
+                if sha256_hex(raw) != envelope["raw_body_sha256"]:
+                    errors.append(f"{label}: raw body SHA-256 mismatch")
+                if envelope.get("method") != "GET":
+                    errors.append(f"{label}: non-GET method is forbidden")
+                body_kind = envelope.get("body_kind")
+                if body_kind == "json":
+                    decoded = json.loads(raw.decode("utf-8"))
+                    if canonical_json(decoded) != canonical_json(envelope.get("data")):
+                        errors.append(f"{label}: parsed JSON does not match raw body")
+                elif body_kind == "text":
+                    decoded_text = raw.decode("utf-8").strip()
+                    expected_data = (
+                        int(decoded_text)
+                        if envelope.get("endpoint") == "/blocks/tip/height" and decoded_text.isdecimal()
+                        else decoded_text
+                    )
+                    if expected_data != envelope.get("data"):
+                        errors.append(f"{label}: parsed text does not match raw body")
+                else:
+                    errors.append(f"{label}: unknown body kind")
+            except (KeyError, TypeError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                errors.append(f"{label}: malformed evidence envelope ({exc})")
     expected = snapshot.get("manifest_sha256")
     unsigned = dict(snapshot)
     unsigned.pop("manifest_sha256", None)
