@@ -226,6 +226,39 @@ class MempoolAdapterTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("record 0: parsed JSON does not match raw body", errors)
 
+    def test_snapshot_verifies_nested_address_validation_evidence(self):
+        valid_address = "bc1q" + "a" * 38
+        opener = QueueOpener(
+            response({"isvalid": True}),
+            response([{"txid": "c" * 64, "vout": 0, "value": 1200}]),
+        )
+        nested_record = self.client(opener).address_utxos(valid_address)
+        snapshot = {
+            "format": "paradox-mempool-snapshot-v1",
+            "provider": "mempool.space",
+            "created_at_utc": "2026-12-01T00:00:00.000Z",
+            "request_policy": {"method": "GET-only"},
+            "records": [nested_record],
+        }
+        import tools.mempool_adapter as adapter
+        snapshot["manifest_sha256"] = adapter.sha256_hex(adapter.canonical_json(snapshot))
+        ok, errors = verify_snapshot(snapshot)
+        self.assertTrue(ok, errors)
+
+        tampered = json.loads(json.dumps(snapshot))
+        validation = tampered["records"][0]["address_validation"]
+        raw = base64.b64decode(validation["raw_body_base64"])
+        validation["raw_body_base64"] = base64.b64encode(raw + b" ").decode("ascii")
+        unsigned = dict(tampered)
+        unsigned.pop("manifest_sha256", None)
+        tampered["manifest_sha256"] = adapter.sha256_hex(adapter.canonical_json(unsigned))
+
+        ok, errors = verify_snapshot(tampered)
+        self.assertFalse(ok)
+        self.assertIn(
+            "record 0.address_validation: raw body SHA-256 mismatch", errors
+        )
+
     def test_capture_validates_optional_inputs_before_network(self):
         opener = QueueOpener()
         client = self.client(opener)
