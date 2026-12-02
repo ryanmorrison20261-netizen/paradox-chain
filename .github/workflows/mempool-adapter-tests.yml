@@ -9,6 +9,7 @@ on:
       - "tx-verifier/tests/test_mempool_adapter.py"
       - "tx-verifier/tests/test_snapshot_auth.py"
       - "tx-verifier/tests/live_snapshot_auth.py"
+      - "tx-verifier/tests/test_live_snapshot_crosscheck.py"
       - "tx-verifier/requirements-auth.txt"
       - ".github/workflows/mempool-adapter-tests.yml"
   pull_request:
@@ -59,7 +60,7 @@ jobs:
         run: python -m tools.mempool_adapter --output /tmp/mempool-snapshot.json
       - name: Verify captured snapshot offline
         run: python -m tools.mempool_adapter --verify-snapshot /tmp/mempool-snapshot.json
-      - name: Verify live snapshot signature, destination binding and replay protection (ephemeral test keys only)
+      - name: Verify Mempool/Blockstream block agreement, header proof-of-work, signed receiver and replay protection (ephemeral test keys only)
         run: python tests/live_snapshot_auth.py /tmp/mempool-snapshot.json --output-dir /tmp/mesh-live-auth
       - name: Preserve raw response and receiver evidence
         if: always()
