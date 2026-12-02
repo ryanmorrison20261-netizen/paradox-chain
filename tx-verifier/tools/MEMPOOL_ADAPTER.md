@@ -122,3 +122,15 @@ At the receiving endpoint, verify and consume the nonce:
 The signing and verification commands perform no network requests, transaction broadcasts, wallet operations, deployments, or firewall changes.
 
 Integration status: the verifier is implemented and fixture-tested in this PR branch only. It is not installed in paradox-os-vm; cloud-init does not currently install Python/cryptography or a receiver service. No Guardian-approved production public keys, host transport, guest receipt, or authenticated source-to-destination run exists. Keep the VM default-deny policy unchanged until those pieces are separately reviewed and approved.
+
+
+### Live receiver-path CI test
+
+The live-read-only CI job also passes the newly captured six-endpoint snapshot
+through snapshot_auth.py using two ephemeral P-256 keys generated in memory.
+It verifies the signed snapshot for the intended destination, consumes a
+one-time nonce, then confirms the same envelope is rejected on replay. The
+artifact preserves the raw snapshot, test-only public trust, signed envelope,
+receiver receipt, and nonce ledger. The ephemeral private keys are never
+written or uploaded. This is a live-data receiver-path test with test keys,
+not Guardian production authentication or VM delivery.
