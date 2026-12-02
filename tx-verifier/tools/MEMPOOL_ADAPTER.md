@@ -78,3 +78,47 @@ test results. For independent provider checks and consensus validation, use
 the existing `txcheck.py`, `crosscheck.py`, and `chainverify.py` paths.
 
 Official API reference: https://mempool.space/docs/api/rest
+
+
+## Authenticated snapshot delivery (new, offline receiver verifier)
+
+tools/snapshot_auth.py adds a receiving-side verification layer for a future host-to-guest handoff. It verifies a signed envelope over the exact snapshot file bytes, not a re-serialized JSON object.
+
+The envelope binds the snapshot SHA-256, intended destination ID, UTC issue and expiry timestamps (maximum lifetime 300 seconds), a 256-bit one-time nonce, and an ECDSA P-256 / SHA-256 signature set meeting the trusted-key threshold.
+
+The receiver checks the existing verify_snapshot() result first, validates every trusted signature, enforces destination and freshness, then consumes the nonce in a local ledger. The ledger uses a POSIX flock, a 0600 lock file, atomic replacement, file and directory fsync, and fails closed on malformed or symlinked ledger files. A second delivery with the same nonce is rejected. This is replay protection for one receiver's local ledger, not a distributed consensus service.
+
+### Production trust configuration
+
+The verifier accepts only paradox-snapshot-trust-v1. A production trust file must be manually provisioned after Guardian key approval and contain a non-demo public-key allowlist, a threshold, and a non-empty approval_reference. That reference is administrative metadata, not a cryptographic Guardian attestation; the operator must protect and audit the trust file itself.
+
+Do not use the repository's existing signers.json: it explicitly has demo=true. Demo/test keys are rejected by the production CLI. Tests generate ephemeral keys in memory and enable test trust only inside the test process. No private keys, production trust file, or Guardian key material are committed by this change.
+
+Example production trust-file shape (placeholders only; not deployable):
+
+    {
+      "format": "paradox-snapshot-trust-v1",
+      "environment": "production",
+      "approval_reference": "REPLACE-WITH-VERIFIED-GUARDIAN-APPROVAL",
+      "threshold": 2,
+      "signers": [
+        {"id": "guardian-a", "public_key_pem": "REPLACE-WITH-PINNED-PUBLIC-KEY"},
+        {"id": "guardian-b", "public_key_pem": "REPLACE-WITH-PINNED-PUBLIC-KEY"}
+      ]
+    }
+
+Install the pinned verification dependency in an isolated environment:
+
+    python3 -m pip install -r requirements-auth.txt
+
+On an approved host, sign a previously captured and integrity-valid snapshot using private keys supplied from offline custody:
+
+    python3 -m tools.snapshot_auth sign --snapshot mempool-snapshot.json --trust /secure/mesh-trust.json --destination-id paradox-vm-mainnet-verifier --key guardian-a=/secure/guardian-a.pem --key guardian-b=/secure/guardian-b.pem --output mempool-snapshot.delivery.json
+
+At the receiving endpoint, verify and consume the nonce:
+
+    python3 -m tools.snapshot_auth verify --snapshot mempool-snapshot.json --envelope mempool-snapshot.delivery.json --trust /etc/paradox/mesh-trust.json --destination-id paradox-vm-mainnet-verifier --nonce-ledger /var/lib/paradox/used-snapshot-nonces.json
+
+The signing and verification commands perform no network requests, transaction broadcasts, wallet operations, deployments, or firewall changes.
+
+Integration status: the verifier is implemented and fixture-tested in this PR branch only. It is not installed in paradox-os-vm; cloud-init does not currently install Python/cryptography or a receiver service. No Guardian-approved production public keys, host transport, guest receipt, or authenticated source-to-destination run exists. Keep the VM default-deny policy unchanged until those pieces are separately reviewed and approved.
