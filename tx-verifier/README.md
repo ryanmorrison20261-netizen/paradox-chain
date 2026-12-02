@@ -28,10 +28,11 @@ Offline mode: import a bundle from `tools/txcheck.py <txid> --bundle b.json` —
 | `reportsign.py keygen/sign/verify` | M-of-N multisig with PEM keys; checks the audit trail |
 
 See `tools/MEMPOOL_ADAPTER.md` for the host/consumer boundary, rate-limit handling,
-evidence format, and authenticated snapshot verification commands. The adapter
-is read-only and does not change the VM deny-list or firewall. Snapshot hashes
-provide integrity, not signer authentication. The receiver verifier is in this
-PR branch but is not yet installed in the VM.
+evidence format, and authenticated snapshot verification commands. CI performs
+live Mempool/Blockstream block comparison and header proof-of-work checks, then
+runs the test-only signed receiver/replay path. The adapter is read-only and
+does not change the VM deny-list or firewall. Production Guardian keys and VM
+receiver installation remain blocked.
 
 **`signers.json` holds DEMO keys.** Replace it with your own:
 `tools/reportsign.py keygen --names a b c --threshold 2` → keep `keys/*.pem` offline, publish `signers.json`.
